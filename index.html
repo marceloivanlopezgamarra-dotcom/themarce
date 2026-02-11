@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Coca-Cola | Siente el Mundo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Montserrat', sans-serif;
+}
+
+body{
+  background:#000;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,.4), #000),
+    url("https://images.unsplash.com/photo-1580910051074-7c81a72b7c6f") center/cover;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.hero-content{
+  animation: fadeZoom 2s ease forwards;
+}
+
+.hero h1{
+  font-size:4rem;
+  letter-spacing:3px;
+  font-weight:800;
+  text-transform:uppercase;
+}
+
+.hero p{
+  margin-top:15px;
+  font-size:1.3rem;
+  opacity:.9;
+}
+
+.btn{
+  margin-top:40px;
+  padding:15px 40px;
+  background:#e10600;
+  border:none;
+  color:#fff;
+  font-size:1.1rem;
+  border-radius:50px;
+  cursor:pointer;
+  transition:.4s;
+  box-shadow:0 0 25px rgba(225,6,0,.6);
+}
+
+.btn:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 50px rgba(225,6,0,1);
+}
+
+/* SECCIONES */
+section{
+  padding:100px 10%;
+}
+
+.section-title{
+  font-size:3rem;
+  margin-bottom:40px;
+  text-align:center;
+  opacity:0;
+  transform:translateY(50px);
+  transition:1s;
+}
+
+.section-title.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:#111;
+  border-radius:20px;
+  overflow:hidden;
+  transform:translateY(50px);
+  opacity:0;
+  transition:1s;
+}
+
+.card.show{
+  transform:translateY(0);
+  opacity:1;
+}
+
+.card img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+}
+
+.card div{
+  padding:25px;
+}
+
+.card h3{
+  margin-bottom:10px;
+  color:#e10600;
+}
+
+/* VIDEO STYLE */
+.world{
+  background:
+    linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.9)),
+    url("https://images.unsplash.com/photo-1541534401786-2077eed87a74") center/cover fixed;
+  text-align:center;
+}
+
+.world h2{
+  font-size:3.5rem;
+  animation:pulse 3s infinite;
+}
+
+.world p{
+  max-width:800px;
+  margin:30px auto;
+  font-size:1.2rem;
+}
+
+/* FOOTER */
+footer{
+  padding:50px;
+  background:#e10600;
+  text-align:center;
+  font-weight:600;
+}
+
+/* ANIMACIONES */
+@keyframes fadeZoom{
+  from{opacity:0; transform:scale(1.3);}
+  to{opacity:1; transform:scale(1);}
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <h1>Coca-Cola</h1>
+    <p>Siente el sabor que une al mundo</p>
+    <button class="btn">Abrir una Coca-Cola</button>
+  </div>
+</div>
+
+<!-- HISTORIA -->
+<section>
+  <h2 class="section-title">Momentos que cambian el mundo</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1622482182748-9f5f7c0d8c71">
+      <div>
+        <h3>Amistad</h3>
+        <p>Una Coca-Cola sabe mejor cuando se comparte.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1506806732259-39c2d0268443">
+      <div>
+        <h3>Música</h3>
+        <p>El sabor que acompaña cada ritmo del mundo.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1528825871115-3581a5387919">
+      <div>
+        <h3>Felicidad</h3>
+        <p>Pequeños momentos, grandes sonrisas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MUNDO -->
+<section class="world">
+  <h2>Un solo sabor. Un solo mundo.</h2>
+  <p>
+    Desde cada ciudad hasta cada corazón, Coca-Cola es más que una bebida.
+    Es una emoción global.
+  </p>
+  <button class="btn">Vivir el momento</button>
+</section>
+
+<footer>
+  © 2026 Coca-Cola — Anuncio conceptual
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    }
+  });
+},{threshold:0.3});
+
+document.querySelectorAll(".section-title, .card").forEach(el=>{
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
